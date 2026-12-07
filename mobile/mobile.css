@@ -262,11 +262,8 @@ img {
   object-position: 50% 24%;
 }
 
-/* Crop phone screenshot chrome cleanly inside small thumbnail */
 .social-thumb--linkedin img {
-  object-position: 50% 42%;
-  transform: scale(1.24);
-  transform-origin: 50% 40%;
+  object-position: 50% 35%;
 }
 
 .social-copy {
