@@ -1,0 +1,12 @@
+# Exclude repository metadata, deployment config, local scripts, and docs
+# from Cloudflare Workers Static Assets public deployment.
+.git
+.wrangler
+.gitignore
+.assetsignore
+server.bat
+wrangler.jsonc
+README.md
+IMPROVEMENTS.md
+mobile/README.md
+Asset 1/airkeys.png

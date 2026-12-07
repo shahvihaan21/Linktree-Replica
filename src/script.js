@@ -17,10 +17,27 @@ function parseSVG(svgString) {
   return tpl.content.firstElementChild
 }
 
+/**
+ * Allow only safe http(s), mailto, or relative paths (rejecting javascript:, data:, //, etc.).
+ */
+function isSafeUrl(url) {
+  if (typeof url !== 'string') return false
+  const trimmed = url.trim()
+  if (!trimmed) return false
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return true
+  if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed) && !trimmed.startsWith('//')) return true
+  try {
+    const parsed = new URL(trimmed)
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:' || parsed.protocol === 'mailto:'
+  } catch {
+    return false
+  }
+}
+
 function makeAnchor(link, className, label) {
   const a = document.createElement('a')
   a.className = className
-  a.href = link.url
+  a.href = isSafeUrl(link.url) ? link.url : '#'
   a.setAttribute('aria-label', label)
   if (!link.internal) {
     a.target = '_blank'
