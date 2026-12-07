@@ -25,6 +25,20 @@ const certifications = [
 // Track element to restore focus after closing lightbox
 let lastFocusedElement = null;
 
+function isSafeUrl(url) {
+  if (typeof url !== 'string') return false;
+  const trimmed = url.trim();
+  if (!trimmed) return false;
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return true;
+  if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed) && !trimmed.startsWith('//')) return true;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
 // ── Render Certifications ──
 function renderCertifications() {
   const grid = document.getElementById('certifications-grid');
@@ -33,8 +47,8 @@ function renderCertifications() {
 
   if (!grid || !section) return;
 
-  // Filter out entries without an image
-  const valid = certifications.filter((c) => c && c.image);
+  // Filter out entries without a safe image URL
+  const valid = certifications.filter((c) => c && isSafeUrl(c.image));
 
   if (valid.length === 0) {
     grid.replaceChildren();
@@ -112,6 +126,7 @@ function initLightbox() {
   if (!lightbox || !lightboxImg || !grid) return;
 
   function openLightbox(src, alt, triggerEl) {
+    if (!isSafeUrl(src)) return;
     lastFocusedElement = triggerEl || document.activeElement;
     lightboxImg.src = src;
     lightboxImg.alt = alt;
