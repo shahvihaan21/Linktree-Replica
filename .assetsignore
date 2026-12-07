@@ -1,11 +1,16 @@
-# Exclude repository metadata, deployment config, local scripts, and docs
+# Exclude repository metadata, deployment config, local scripts, worker source, and docs
 # from Cloudflare Workers Static Assets public deployment.
 .git
+.git/
+.git/**
 .wrangler
+.wrangler/
+.wrangler/**
 .gitignore
 .assetsignore
 server.bat
 wrangler.jsonc
+src/worker.js
 README.md
 IMPROVEMENTS.md
 mobile/README.md
